@@ -1,0 +1,9 @@
+{
+  "name": "ewu-cafeteria-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "api": "node --env-file=.env server.js", "seed": "node --env-file=.env server.js --seed", "build": "vite build", "preview": "vite preview" },
+  "dependencies": { "@supabase/supabase-js": "latest", "@vitejs/plugin-react": "latest", "bcryptjs": "latest", "cors": "latest", "express": "latest", "mysql2": "latest", "vite": "latest", "react": "latest", "react-dom": "latest" },
+  "devDependencies": {}
+}
