@@ -20,8 +20,8 @@ A university cafeteria pre-order and queue management web application prototype 
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, CSS (`src/main.jsx`, `src/mysql-live.jsx`, `src/style.css`)
-- **Backend:** Node.js, Express (`server.js`)
+- **Frontend:** React, Vite, CSS (`frontend/src/main.jsx`, `frontend/src/mysql-live.jsx`, `frontend/src/style.css`)
+- **Backend:** Node.js, Express (`backend/server.js`)
 - **Database:** MySQL (`mysql2/promise`)
 - **Authentication:** `bcryptjs` password hashing with server-issued in-memory bearer session tokens and role-based access control
 
@@ -82,14 +82,19 @@ Seeded accounts `student01@demo.test`–`student30@demo.test`, `staff1@demo.test
 ## Project Structure
 
 ```text
-├── server.js            # Express API server, MySQL schema setup, auth & order endpoints
-├── src/
-│   ├── main.jsx         # App entry point
-│   ├── mysql-live.jsx   # Main React UI (Student, Staff, Vendor, Admin, Public Display)
-│   └── style.css        # Application styles
-├── .env.example         # Sample MySQL environment configuration
-├── vite.config.js       # Vite config with /api proxy to port 3001
-└── package.json         # Scripts and dependencies
+├── backend/
+│   ├── server.js            # Express API server, MySQL schema setup, auth & order endpoints
+│   ├── scripts/seed.mjs     # Demo seeder helper
+│   └── supabase/schema.sql  # Reference SQL schema
+├── frontend/
+│   ├── index.html           # Frontend HTML entry
+│   ├── vite.config.js       # Vite config with /api proxy to port 3001
+│   └── src/
+│       ├── main.jsx         # App entry point
+│       ├── mysql-live.jsx   # Main React UI (Student, Staff, Vendor, Admin, Public Display)
+│       └── style.css        # Application styles
+├── .env.example             # Sample MySQL environment configuration
+└── package.json             # Scripts and dependencies
 ```
 
 ---
