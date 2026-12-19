@@ -1,72 +1,50 @@
-# EWU Cafeteria — Pre-Order & Queue Management (Prototype)
+# EWU Cafeteria
 
-> **Course:** CSE 495 — IT Project Management and Entrepreneurship  
-> **Status:** Functional Web App Prototype
+A campus food ordering and live queue management web app for East West University, built with React 19, Vite, Express, and MySQL.
 
-A university cafeteria pre-order and queue management web application prototype designed for peak lunch-hour congestion at **East West University (EWU)**. Students can browse vendor menus, reserve 10-minute pickup slots, track live order progress, and receive ready-for-pickup notifications, while cafeteria staff, vendors, and admins manage queues, slot capacities, walk-up/assisted orders, and daily reports.
+## Quick start (4 steps)
 
----
+Requirements: **Node.js 20.6+** and a running **MySQL 8** server (or Docker).
 
-## Key Features
-
-- **Student Pre-Ordering:** Browse 20 photo-backed dishes across 4 campus vendors (*Spice Corner*, *Campus Grill*, *Rice & Curry*, and *Snack Hub*), add multiple items to cart, view real-time slot capacity and queue estimates (`12:00`–`14:50`), place orders, and cancel orders before preparation starts.
-- **Live Status & Notifications:** Student order status refreshes every 5 seconds. In-app alerts and optional browser notifications (**Enable alerts**) trigger when preparation starts, shortly before the estimated ready time, and when the order is ready for pickup.
-- **Staff & Vendor Order Board:** View active orders grouped by pickup slot, advance order stages (`Order received` → `Preparing` → `Ready for pickup` → `Picked up`), and toggle menu item availability (`Available` / `Sold out`).
-- **Assisted Desk & Walk-Up Logging:** Staff can place assisted pre-orders on behalf of students without phones and log walk-up counter orders directly into the queue.
-- **Capacity Management & Reports:** Vendors and admins can adjust per-slot order capacity and view/export daily order reports (including seeded and live orders) as CSV.
-- **Public Pickup Display (`/display`):** A privacy-safe counter screen showing only vendor names, order tokens, and preparation/ready status.
-
----
-
-## Tech Stack
-
-- **Frontend:** React, Vite, CSS (`src/main.jsx`, `src/mysql-live.jsx`, `src/style.css`)
-- **Backend:** Node.js, Express (`server.js`)
-- **Database:** MySQL (`mysql2/promise`)
-- **Authentication:** `bcryptjs` password hashing with server-issued in-memory bearer session tokens and role-based access control
-
----
-
-## Run Locally
-
-### Requirements
-- **Node.js** 20.6 or newer (uses `--env-file=.env`)
-- A running **MySQL** server
-
-### Setup Steps
-
-1. **Install dependencies:**
+1. **Install dependencies**
 
    ```bash
    npm install
    ```
 
-2. **Configure environment variables:**
-   Copy `.env.example` to `.env` and set your MySQL connection values (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`). Do not commit `.env`.
+2. **Configure environment variables**
 
-3. **Create the demo database and seed sample data:**
-
-   ```bash
-   npm run seed
-   ```
-
-   This creates the required tables and seeds 20 illustrated menu items, 30 student accounts, staff/vendor/admin demo accounts, 30 student pre-orders, 20 assisted orders, and 20 walk-up orders. Re-running `npm run seed` replaces the existing demo users, menu items, and orders in the configured database.
-
-4. **Start the API server and frontend in separate terminals:**
+   Copy `.env.example` to `.env` and set your MySQL password:
 
    ```bash
-   npm run api
-   npm run dev
+   cp .env.example .env
    ```
 
-5. **Open the app:**
-   Visit the Vite URL (typically `http://localhost:5173`). The public pickup display is available at `/display` (`http://localhost:5173/display`).
+   Optional — if you don't have MySQL installed locally, start MySQL 8 with Docker using the same `.env` values:
 
----
+   ```bash
+   docker compose up -d
+   ```
 
-## Demo Sign-In
+3. **Seed the database**
 
-Use the quick-login buttons on the sign-in page. All seeded demo accounts use the password **`Demo@1234`**.
+   ```bash
+   npm run setup
+   ```
+
+   This creates the schema and seeds 20 menu items, 30 student accounts, staff/vendor/admin demo accounts, 30 pre-orders, 20 assisted orders, and 20 walk-up orders.
+
+4. **Start the API and frontend together**
+
+   ```bash
+   npm start
+   ```
+
+   Open `http://localhost:5173`. The public pickup display is available at `http://localhost:5173/display`.
+
+## Demo accounts
+
+Use the quick-login buttons on the sign-in page. All demo accounts use the password **`Demo@1234`**.
 
 | Role | Email |
 |---|---|
@@ -75,25 +53,22 @@ Use the quick-login buttons on the sign-in page. All seeded demo accounts use th
 | Vendor | `vendor1@demo.test` |
 | Admin | `admin@demo.test` |
 
-Seeded accounts `student01@demo.test`–`student30@demo.test`, `staff1@demo.test`–`staff4@demo.test`, and `vendor1@demo.test`–`vendor4@demo.test` can also sign in.
+Additional accounts: `student01@demo.test`–`student30@demo.test`, `staff1@demo.test`–`staff4@demo.test`, and `vendor1@demo.test`–`vendor4@demo.test`.
 
----
+## Troubleshooting
 
-## Project Structure
+- **MySQL not running (`ECONNREFUSED 127.0.0.1:3306`)**
+  Start your local MySQL service (e.g., Windows Services → `MySQL80`, or `brew services start mysql` on macOS), or run `docker compose up -d` and wait a few seconds for the container to become healthy.
+- **Wrong password or access denied (`ER_ACCESS_DENIED_ERROR`)**
+  Verify `DB_USER` and `DB_PASSWORD` in `.env` match your MySQL instance. If using Docker, ensure `.env` was set before the first `docker compose up -d` (or run `docker compose down -v && docker compose up -d` to reinitialize).
+- **Port 3001 already in use (`EADDRINUSE`)**
+  Stop any previous API process running on port `3001`, or set `API_PORT` in `.env` and update the proxy target in `vite.config.js` to match.
+- **Node version older than 20.6 (`node: --env-file is not allowed` / unknown flag)**
+  This project uses Node's built-in `--env-file=.env` flag introduced in Node.js 20.6. Upgrade Node.js to v20.6+ (v22 LTS or v24 recommended).
 
-```text
-├── server.js            # Express API server, MySQL schema setup, auth & order endpoints
-├── src/
-│   ├── main.jsx         # App entry point
-│   ├── mysql-live.jsx   # Main React UI (Student, Staff, Vendor, Admin, Public Display)
-│   └── style.css        # Application styles
-├── .env.example         # Sample MySQL environment configuration
-├── vite.config.js       # Vite config with /api proxy to port 3001
-└── package.json         # Scripts and dependencies
-```
+## Security note
 
----
-
-## Prototype Security Note
-
-Passwords are hashed in MySQL with `bcryptjs`, and API routes require a server-issued session token with role checks. Because this is a course prototype/demonstration setup, sessions are stored in server memory and reset when the API restarts. Production deployment would require HTTPS, persistent session storage, account provisioning, and hardened server configuration.
+- Keep `.env` out of version control (it is listed in `.gitignore`).
+- **Rotate any exposed keys or passwords** immediately if `.env` or any credentials were ever committed, shared, or pasted into logs.
+- The API binds to `127.0.0.1` by default and restricts CORS to the local Vite dev origin (`http://localhost:5173`).
+- Demo sessions are stored in server memory and reset when the API restarts. Production deployments require HTTPS, persistent session storage, and hardened account provisioning.

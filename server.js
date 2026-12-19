@@ -6,13 +6,18 @@ import crypto from 'crypto'
 
 const required = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME']
 const missing = required.filter(key => !process.env[key])
-if (missing.length) throw new Error(`Missing database configuration: ${missing.join(', ')}`)
+if (missing.length) {
+  console.error(`\nMissing database configuration: ${missing.join(', ')}`)
+  console.error('Copy .env.example to .env and set your MySQL connection values, then run the command again.\n')
+  process.exit(1)
+}
 
 const databaseOptions = {
   host: process.env.DB_HOST,
   port: Number(process.env.DB_PORT) || 3306,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
+  allowPublicKeyRetrieval: true,
   multipleStatements: true
 }
 let setup
@@ -238,8 +243,27 @@ if (!menuCount || !userCount) {
 const app = express()
 const sessions = new Map()
 const nextStatus = { received: 'preparing', preparing: 'ready', ready: 'picked_up' }
-app.use(cors())
+const allowedOrigins = (process.env.CORS_ORIGIN || 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:5174,http://127.0.0.1:5174')
+  .split(',')
+  .map(origin => origin.trim())
+  .filter(Boolean)
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true)
+    callback(new Error('Origin not allowed by CORS'))
+  }
+}))
 app.use(express.json({ limit: '32kb' }))
+
+app.get('/api/health', async (req, res) => {
+  try {
+    await db.query('SELECT 1')
+    res.json({ ok: true, db: 'connected', timestamp: new Date().toISOString() })
+  } catch (error) {
+    res.status(503).json({ ok: false, db: 'disconnected', error: 'Database connection unavailable.' })
+  }
+})
 
 function auth(req, res, next) {
   const token = req.get('authorization')?.replace(/^Bearer\s+/i, '')
@@ -447,4 +471,6 @@ app.use((error, req, res, next) => {
   res.status(500).json({ error: 'Something went wrong. Please try again.' })
 })
 
-app.listen(3001, '0.0.0.0', () => console.log('Cafeteria API ready at http://localhost:3001'))
+const host = process.env.API_HOST || '127.0.0.1'
+const port = Number(process.env.API_PORT) || 3001
+app.listen(port, host, () => console.log(`Cafeteria API ready at http://${host}:${port}`))

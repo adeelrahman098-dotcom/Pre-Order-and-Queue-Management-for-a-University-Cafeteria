@@ -1,0 +1,166 @@
+/* Design System Tokens — EWU Cafeteria */
+:root {
+  /* Fonts */
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Color Scale — Brand & Primary (Teal / Green) */
+  --color-primary-50: #eff8f5;
+  --color-primary-100: #d6efe7;
+  --color-primary-200: #aee0d0;
+  --color-primary-500: #148474;
+  --color-primary-600: #0f766e;
+  --color-primary-700: #0b5d56;
+  --color-primary-900: #123e3b;
+
+  /* Color Scale — Surfaces & Borders */
+  --color-bg: #f6f8f7;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f1f5f3;
+  --color-surface-hover: #eaf2ef;
+  --color-border: #e2eae7;
+  --color-border-strong: #c9d8d2;
+
+  /* Color Scale — Text (WCAG AA compliant) */
+  --color-text: #152927;
+  --color-text-secondary: #415955;
+  --color-text-muted: #5a6f6b;
+  --color-text-inverse: #ffffff;
+
+  /* Semantic Status Colors */
+  --color-success-bg: #e3f5ec;
+  --color-success-text: #116843;
+  --color-success-border: #a7dfc3;
+
+  --color-warning-bg: #fef4dc;
+  --color-warning-text: #8a5b08;
+  --color-warning-border: #f3d58d;
+
+  --color-danger-bg: #fdebe8;
+  --color-danger-text: #a4342a;
+  --color-danger-border: #f3bcb5;
+
+  --color-info-bg: #e7f1fa;
+  --color-info-text: #1f5c8a;
+  --color-info-border: #b8d6ef;
+
+  /* Vendor Accent Colors */
+  --vendor-a-bg: #eaf4ee;
+  --vendor-a-text: #276742;
+  --vendor-b-bg: #fff2e2;
+  --vendor-b-text: #9c5812;
+  --vendor-c-bg: #efeafd;
+  --vendor-c-text: #5e479c;
+  --vendor-d-bg: #e8f1fa;
+  --vendor-d-text: #2c5f8a;
+
+  /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radius Scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(16, 40, 36, 0.05);
+  --shadow-sm: 0 2px 8px rgba(16, 40, 36, 0.06);
+  --shadow-md: 0 6px 20px rgba(16, 40, 36, 0.08);
+  --shadow-lg: 0 14px 36px rgba(16, 40, 36, 0.14);
+
+  /* Type Scale (Readable minimum 13px-14px for body/labels) */
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: 1.75rem;    /* 28px */
+  --text-3xl: 2.125rem;   /* 34px */
+
+  /* Layout Dimensions */
+  --topbar-height: 68px;
+  --sidebar-width: 244px;
+  --mobile-nav-height: 64px;
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 200ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(20, 132, 116, 0.35);
+
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary-50: #112b28;
+    --color-primary-100: #173d38;
+    --color-primary-200: #225c54;
+    --color-primary-500: #2fb5a1;
+    --color-primary-600: #27a391;
+    --color-primary-700: #1e8878;
+    --color-primary-900: #c8efe8;
+
+    --color-bg: #0e1615;
+    --color-surface: #15201f;
+    --color-surface-subtle: #1b2826;
+    --color-surface-hover: #213230;
+    --color-border: #283a37;
+    --color-border-strong: #374f4b;
+
+    --color-text: #eaf3f1;
+    --color-text-secondary: #bfd1cd;
+    --color-text-muted: #93aaa5;
+    --color-text-inverse: #0c1917;
+
+    --color-success-bg: #133124;
+    --color-success-text: #6de0aa;
+    --color-success-border: #20523c;
+
+    --color-warning-bg: #352911;
+    --color-warning-text: #f5ca69;
+    --color-warning-border: #5c451a;
+
+    --color-danger-bg: #381b19;
+    --color-danger-text: #f49990;
+    --color-danger-border: #632d29;
+
+    --color-info-bg: #172b3d;
+    --color-info-text: #7ec2f4;
+    --color-info-border: #274a69;
+
+    --vendor-a-bg: #153323;
+    --vendor-a-text: #7be0a6;
+    --vendor-b-bg: #382510;
+    --vendor-b-text: #f5b971;
+    --vendor-c-bg: #261e3d;
+    --vendor-c-text: #bea9f5;
+    --vendor-d-bg: #162a3d;
+    --vendor-d-text: #83bdf0;
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
