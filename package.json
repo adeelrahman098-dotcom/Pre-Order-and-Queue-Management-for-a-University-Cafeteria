@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "start": "concurrently \"npm:api\" \"npm:dev\"",
-    "dev": "vite",
-    "api": "node --env-file=.env server.js",
-    "seed": "node --env-file=.env server.js --seed",
-    "setup": "node --env-file=.env server.js --seed",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "vite frontend",
+    "api": "node --env-file=.env backend/server.js",
+    "seed": "node --env-file=.env backend/server.js --seed",
+    "setup": "node --env-file=.env backend/server.js --seed",
+    "build": "vite build frontend",
+    "preview": "vite preview frontend"
   },
   "dependencies": {
     "@vitejs/plugin-react": "6.3.1",
